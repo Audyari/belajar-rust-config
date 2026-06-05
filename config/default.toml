@@ -1,0 +1,4 @@
+name = "MyApp"
+port = 8080
+debug = false
+log_level = "info"
