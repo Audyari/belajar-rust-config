@@ -1,27 +1,23 @@
-use config::Config;
+use config::{Config, Environment};
 use serde::Deserialize;
 
 #[derive(Debug, Deserialize)]
 struct AppConfig {
-    name: String,
     port: u16,
-    debug: bool,
-    log_level: String,
+    debug: Option<bool>,
 }
 
 fn main() {
-    // Baca dari FILE, bukan hardcode!
+    // Baca environment variable dengan prefix "APP"
     let settings = Config::builder()
-        .add_source(config::File::with_name("config/default"))
-        .add_source(config::File::with_name("config/development").required(false))
-        .add_source(config::Environment::with_prefix("APP"))
+        .set_default("port", 8080) // ← Hapus ?
+        .unwrap() // ← Tambah unwrap()
+        .add_source(Environment::with_prefix("APP"))
         .build()
         .unwrap();
 
     let config: AppConfig = settings.try_deserialize().unwrap();
 
-    // Sekarang config bisa diubah tanpa compile ulang!
-    println!("Running {} on port {}", config.name, config.port);
-    println!("Debug: {}", config.debug);
-    println!("log_level: {}", config.log_level);
+    println!("Port dari environment: {}", config.port);
+    println!("Debug: {:?}", config.debug);
 }
