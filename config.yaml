@@ -1,0 +1,15 @@
+name: My Application
+version: 1.0.0
+debug: true
+
+database:
+  host: localhost
+  port: 5432
+  name: my_database
+  username: user
+  password: password
+  pool_size: 10
+
+logging:
+  level: info
+  file: app.log
