@@ -1,23 +1,29 @@
-use config::{Config, Environment};
-use serde::Deserialize;
+// Baris 1: Import library
+use config::{Config, Environment}; // Config untuk builder
+use std::env; // Untuk env::set_var
 
-#[derive(Debug, Deserialize)]
-struct AppConfig {
-    port: u16,
-    debug: Option<bool>,
-}
-
+// Baris 2-4: Main function
 fn main() {
-    // Baca environment variable dengan prefix "APP"
-    let settings = Config::builder()
-        .set_default("port", 8080) // ← Hapus ?
-        .unwrap() // ← Tambah unwrap()
-        .add_source(Environment::with_prefix("APP"))
+    // Set environment variable
+    unsafe {
+        env::set_var("DB_HOST", "localhost");
+        env::set_var("DB_PORT", "5432");
+        env::set_var("DB_USER", "eko");
+        env::set_var("DB_PASSWORD", "rahasia");
+    }
+
+    // Build config (tanpa deserialize ke struct)
+    let config = Config::builder()
+        .add_source(Environment::default()) // ← Ambil semua env
         .build()
         .unwrap();
 
-    let config: AppConfig = settings.try_deserialize().unwrap();
-
-    println!("Port dari environment: {}", config.port);
-    println!("Debug: {:?}", config.debug);
+    // Ambil nilai dengan get_string() dan get_int()
+    println!(
+        "DB_HOST: {}, DB_PORT: {}, DB_USER: {}, DB_PASSWORD: {}",
+        config.get_string("db_host").unwrap(), // ← get_string
+        config.get_int("db_port").unwrap(),    // ← get_int
+        config.get_string("db_user").unwrap(), // ← get_string
+        config.get_string("db_password").unwrap()  // ← get_string
+    );
 }
