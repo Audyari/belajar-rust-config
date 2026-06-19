@@ -1,6 +1,7 @@
 use config::{Config, Environment, File, FileFormat};
 use serde::Deserialize;
 
+#[allow(dead_code)] // ← Tambahkan ini!
 #[derive(Debug, Deserialize)]
 struct AppConfig {
     name: String,
@@ -9,6 +10,8 @@ struct AppConfig {
     database: DatabaseConfig,
     logging: LoggingConfig,
 }
+
+#[allow(dead_code)] // ← Tambahkan ini!
 #[derive(Debug, Deserialize)]
 struct DatabaseConfig {
     host: String,
@@ -18,6 +21,8 @@ struct DatabaseConfig {
     password: String,
     pool_size: u32,
 }
+
+#[allow(dead_code)] // ← Tambahkan ini!
 #[derive(Debug, Deserialize)]
 struct LoggingConfig {
     level: String,
@@ -37,16 +42,5 @@ fn main() {
         .try_deserialize()
         .unwrap();
 
-    // Akses semua field langsung → hilang warning
-    println!("Name: {}", config.name);
-    println!("Version: {}", config.version);
-    println!("Debug: {}", config.debug);
-    println!("DB Host: {}", config.database.host);
-    println!("DB Port: {}", config.database.port);
-    println!("DB Name: {}", config.database.name);
-    println!("DB Username: {}", config.database.username);
-    println!("DB Password: {}", config.database.password);
-    println!("DB Pool Size: {}", config.database.pool_size);
-    println!("Log Level: {}", config.logging.level);
-    println!("Log File: {}", config.logging.file);
+    println!("{:#?}", config);
 }
