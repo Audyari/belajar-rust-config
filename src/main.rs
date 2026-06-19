@@ -28,7 +28,7 @@ fn main() {
     let config: AppConfig = Config::builder()
         .add_source(
             File::with_name("config")
-                .format(FileFormat::Yaml)
+                .format(FileFormat::Toml)
                 .required(false),
         )
         .add_source(Environment::with_prefix("APP"))
@@ -37,17 +37,16 @@ fn main() {
         .try_deserialize()
         .unwrap();
 
+    // Akses semua field langsung → hilang warning
     println!("Name: {}", config.name);
     println!("Version: {}", config.version);
     println!("Debug: {}", config.debug);
-    println!("Database:");
-    println!("  Host: {}", config.database.host);
-    println!("  Port: {}", config.database.port);
-    println!("  Name: {}", config.database.name);
-    println!("  Username: {}", config.database.username);
-    println!("  Password: {}", config.database.password);
-    println!("  Pool Size: {}", config.database.pool_size);
-    println!("Logging:");
-    println!("  Level: {}", config.logging.level);
-    println!("  File: {}", config.logging.file);
+    println!("DB Host: {}", config.database.host);
+    println!("DB Port: {}", config.database.port);
+    println!("DB Name: {}", config.database.name);
+    println!("DB Username: {}", config.database.username);
+    println!("DB Password: {}", config.database.password);
+    println!("DB Pool Size: {}", config.database.pool_size);
+    println!("Log Level: {}", config.logging.level);
+    println!("Log File: {}", config.logging.file);
 }
